@@ -31,13 +31,14 @@ The app serves the customer website and API on port 3000. The homepage links to 
 ## Deploy the full app on Vercel with MySQL
 
 1. Create a dedicated MySQL 8 database. Select it in your SQL client and run [mysql-schema.sql](backend/mysql-schema.sql). It creates eight tables and seeds the role accounts, categories and sample menu. The SQL file contains no login passwords.
-2. Give the app's MySQL account `SELECT, INSERT, UPDATE, DELETE` on that database. Use an endpoint reachable from Vercel and a provider that supports verified TLS.
+2. Give the app's MySQL account `SELECT, INSERT, UPDATE, DELETE` on that database. Use an endpoint reachable from Vercel. Remote MySQL connections use verified TLS by default.
 3. Import this repository from its root in Vercel. Select **Express** if Vercel asks for a framework. Use the default install/build settings. Vercel runs the API and HTML from `app.js` and serves assets from `public/`.
 4. Add these environment variables in Vercel **Project Settings → Environment Variables**, then deploy.
 
 | Variable | Purpose |
 | --- | --- |
 | `MYSQL_URL` | MySQL URL, `mysql://user:password@host:3306/database`. URL-encode special characters in credentials. |
+| `MYSQL_SSL_MODE` | Optional. Set to `disabled` only for a provider that requires a plaintext MySQL connection. |
 | `MYSQL_SSL_CA` | Optional PEM certificate for a provider that uses a private certificate authority. |
 | `ADMIN_PASSWORD` | Password for `admin`. |
 | `STAFF_PASSWORD` | Password for `staff`. |
