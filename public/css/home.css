@@ -5,6 +5,7 @@
 body { margin: 0; }
 a { color: inherit; text-underline-offset: .25em; }
 .site-header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.1rem max(5vw, 1rem); }
+.site-header { background: #14191f; color: #fff8ec; }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
 .wordmark { display: inline-flex; align-items: center; gap: .8rem; font-weight: 700; text-decoration: none; }
 .wordmark img { width: clamp(92px, 12vw, 126px); height: auto; }
