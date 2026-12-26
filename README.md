@@ -37,13 +37,19 @@ The app serves the customer website and API on port 3000. The homepage links to 
 
 | Variable | Purpose |
 | --- | --- |
-| `MYSQL_URL` | MySQL URL, `mysql://user:password@host:3306/database`. URL-encode special characters in credentials. |
+| `DB_HOST` | MySQL hostname. |
+| `DB_PORT` | MySQL port. Defaults to `3306`. |
+| `DB_NAME` | MySQL database name. |
+| `DB_USER` | MySQL account name. |
+| `DB_PASSWORD` | MySQL password. Enter it as-is in Vercel. |
 | `MYSQL_SSL_MODE` | Optional. Set to `disabled` only for a provider that requires a plaintext MySQL connection. |
 | `MYSQL_SSL_CA` | Optional PEM certificate for a provider that uses a private certificate authority. |
 | `ADMIN_PASSWORD` | Password for `admin`. |
 | `STAFF_PASSWORD` | Password for `staff`. |
 | `KITCHEN_PASSWORD` | Password for `kitchen`. |
 | `PUBLIC_SITE_URL` | Production HTTPS origin, such as `https://your-domain.example`. Set this in Production to enable canonical URLs and the sitemap. |
+
+Existing deployments can still use `MYSQL_URL` as a fallback.
 
 Use different strong passwords for the three roles and enter credentials in Vercel rather than source code. The default preview passwords only apply to local SQLite. For local MySQL development, copy `.env.example` to an ignored env file and start with `node --env-file=.env.local backend/server.js` on Node 22.
 

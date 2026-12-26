@@ -1,4 +1,4 @@
-const mysql = Boolean(process.env.MYSQL_URL);
+const mysql = Boolean(process.env.MYSQL_URL || process.env.DB_HOST);
 const pool = mysql ? require('./mysql') : null;
 const sqlite = !mysql && !process.env.VERCEL ? require('./database') : null;
 
@@ -57,7 +57,7 @@ async function transaction(work) {
 }
 
 const connection = pool || sqlite;
-const unavailable = () => Promise.reject(new Error('Configure MYSQL_URL on Vercel.'));
+const unavailable = () => Promise.reject(new Error('Configure the MySQL environment variables on Vercel.'));
 module.exports = {
     ...(connection ? client(connection) : { all: unavailable, get: unavailable, run: unavailable }),
     configured: Boolean(connection),
