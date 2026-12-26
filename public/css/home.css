@@ -7,7 +7,7 @@ a { color: inherit; text-underline-offset: .25em; }
 .site-header, footer { display: flex; justify-content: space-between; align-items: center; gap: 1rem; flex-wrap: wrap; padding: 1.1rem max(5vw, 1rem); }
 .site-header nav { display: flex; flex-wrap: wrap; gap: 1.2rem; }
 .wordmark { display: inline-flex; align-items: center; gap: .8rem; font-weight: 700; text-decoration: none; }
-.wordmark img { width: clamp(92px, 12vw, 126px); height: auto; border-radius: .35rem; }
+.wordmark img { width: clamp(92px, 12vw, 126px); height: auto; }
 .hero { display: grid; grid-template-columns: 1fr 1fr; background: #20372a; color: #fff8ec; }
 .hero-content { padding: clamp(2rem, 7vw, 7rem) max(5vw, 1rem); }
 .tamil-name { color: #ffca80; font-weight: 600; }
