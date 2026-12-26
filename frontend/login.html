@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Staff Sign In | Thamizhisai Food Court</title>
+    <meta name="robots" content="noindex">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <div id="preloader">
+        <div class="loader-spinner"></div>
+        <p>Thamizhisai Food Court</p>
+    </div>
+
+    <div class="auth-container" id="authContainer">
+        <div class="login-card fade-in">
+            <h1>Thamizhisai Food Court</h1>
+            <p>Waiter, kitchen and admin sign-in</p>
+            <a href="/">Back to food court</a>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username</label>
+                    <input type="text" id="username" class="form-input" autocomplete="username" required>
+                </div>
+                <div class="form-group">
+                    <label>Password</label>
+                    <input type="password" id="password" class="form-input" autocomplete="current-password" required>
+                </div>
+                <button type="submit" class="btn" style="background: rgba(255,255,255,0.1); color: white;">Sign
+                    In</button>
+            </form>
+            <p id="errorMsg" style="color: var(--danger); margin-top: 1rem; font-size: 0.9rem;"></p>
+        </div>
+    </div>
+
+    <script>
+        // Preloader handling
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            const authContainer = document.getElementById('authContainer');
+
+            // Allow a small delay for visual impact
+            setTimeout(() => {
+                preloader.style.opacity = '0';
+                preloader.style.visibility = 'hidden';
+                authContainer.classList.add('loaded');
+            }, 1000);
+        });
+    </script>
+    <script src="js/api.js"></script>
+    <script>
+        const loginForm = document.getElementById('loginForm');
+        const errorMsg = document.getElementById('errorMsg');
+
+        loginForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+
+            try {
+                const res = await api.login(username, password);
+                if (res.success) {
+                    localStorage.setItem('user', JSON.stringify(res.user));
+                    const next = new URLSearchParams(location.search).get('next');
+                    const staffPages = ['/staff.html', '/kitchen.html'];
+                    const adminPages = ['/admin.html', '/order_count.html'];
+                    if (res.user.role === 'kitchen') {
+                        location.href = '/kitchen.html';
+                        return;
+                    }
+                    const allowed = res.user.role === 'admin' ? [...staffPages, ...adminPages] : staffPages;
+                    location.href = allowed.includes(next) ? next : res.user.role === 'admin' ? '/admin.html' : '/staff.html';
+                } else {
+                    errorMsg.textContent = res.message || 'Login failed';
+                }
+            } catch (err) {
+                errorMsg.textContent = 'Server error. Is backend running?';
+            }
+        });
+    </script>
+</body>
+
+</html>
