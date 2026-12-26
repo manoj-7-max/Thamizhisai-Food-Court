@@ -23,40 +23,69 @@
 </head>
 <body>
     <header class="site-header">
-        <a href="/" class="wordmark">
-            <img src="img/thamizhisai-phoenix-transparent.webp" alt="" width="126" height="94">
-            <span>Thamizhisai Food Court</span>
-        </a>
-        <nav aria-label="Restaurant">
-            <a href="#menu">Menu</a>
-            <a href="/staff.html">Waiters</a>
-            <a href="/kitchen.html">Kitchen</a>
-        </nav>
+        <div class="shell header-inner">
+            <a href="/" class="wordmark">
+                <img src="/img/thamizhisai-phoenix-transparent.webp" alt="" width="76" height="57">
+                <span>Thamizhisai<span class="wordmark-type">Food Court</span></span>
+            </a>
+            <nav aria-label="Restaurant">
+                <a href="#menu">Menu</a>
+                <a href="/staff.html">Waiters</a>
+                <a href="/kitchen.html">Kitchen</a>
+                <a class="header-order" href="/customer.html">Order online</a>
+            </nav>
+        </div>
     </header>
     <main>
-        <section class="hero">
+        <section class="shell hero" aria-labelledby="restaurant-name">
             <div class="hero-content">
                 <p lang="ta" class="tamil-name">தமிழ் இசை ஃபுட் கோர்ட்</p>
-                <h1>Thamizhisai<br>Food Court</h1>
-                <p class="hero-description">Tamil Nadu favourites, from crispy dosa to chicken biryani.</p>
-                <div class="order-links">
-                    <a href="/customer.html?mode=dine-in">Dine in</a>
-                    <a href="/customer.html?mode=takeaway">Takeaway</a>
-                    <a href="/customer.html?mode=delivery">Home delivery</a>
+                <h1 id="restaurant-name">Thamizhisai<span>Food Court</span></h1>
+                <p class="hero-description">From crispy dosa to chicken biryani, find your Tamil Nadu favourites.</p>
+                <a class="button" href="#menu">Explore the menu <span aria-hidden="true">↓</span></a>
+            </div>
+            <div class="hero-image">
+                <img src="/img/tamil-meals-hero.webp" alt="Tamil Nadu banana-leaf meal with rice, sambar, vegetable sides and appalam" width="1122" height="1402" fetchpriority="high">
+            </div>
+        </section>
+
+        <section class="shell order-section" aria-labelledby="order-title">
+            <h2 id="order-title">How would you like to order?</h2>
+            <div class="order-links">
+                <a href="/customer.html?mode=dine-in">
+                    <span><strong>Dine in</strong><small>Order from your table</small></span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+                <a href="/customer.html?mode=takeaway">
+                    <span><strong>Takeaway</strong><small>Pick up your order</small></span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+                <a href="/customer.html?mode=delivery">
+                    <span><strong>Home delivery</strong><small>Order to your address</small></span>
+                    <span class="arrow" aria-hidden="true">↗</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="menu" id="menu" aria-labelledby="menu-title">
+            <div class="shell">
+                <div class="menu-heading">
+                    <h2 id="menu-title">Menu favourites</h2>
+                    <a class="menu-link" href="/customer.html">Full menu <span aria-hidden="true">↗</span></a>
+                </div>
+                <div class="menu-grid">
+                    <a href="/customer.html"><img src="/img/dosa.jpg" alt="" loading="lazy"><span>Masala dosa</span></a>
+                    <a href="/customer.html"><img src="/img/veg%20meals.jpg" alt="" loading="lazy"><span>Veg meals</span></a>
+                    <a href="/customer.html"><img src="/img/filter%20coffee.jpg" alt="" loading="lazy"><span>Filter coffee</span></a>
                 </div>
             </div>
-            <img src="img/tamil-meals-hero.webp" alt="Tamil Nadu banana-leaf meal with rice, sambar, vegetable sides and appalam" fetchpriority="high">
-        </section>
-        <section class="menu" id="menu">
-            <h2>Explore the menu</h2>
-            <div class="menu-grid">
-                <a href="/customer.html"><img src="img/dosa.jpg" alt="" loading="lazy"><span>Dosa</span></a>
-                <a href="/customer.html"><img src="img/veg%20meals.jpg" alt="" loading="lazy"><span>Veg meals</span></a>
-                <a href="/customer.html"><img src="img/filter%20coffee.jpg" alt="" loading="lazy"><span>Filter coffee</span></a>
-            </div>
-            <a class="menu-link" href="/customer.html">View full menu &amp; order →</a>
         </section>
     </main>
-    <footer><span>Thamizhisai Food Court</span><a href="/login.html?next=%2Fadmin.html">Admin sign-in</a></footer>
+    <footer class="site-footer">
+        <div class="shell footer-inner">
+            <span>Thamizhisai Food Court</span>
+            <a href="/login.html?next=%2Fadmin.html">Admin sign-in</a>
+        </div>
+    </footer>
 </body>
 </html>
