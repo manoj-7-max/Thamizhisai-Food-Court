@@ -26,7 +26,7 @@ async function loadCategories() {
         const container = document.getElementById('category-list');
         container.innerHTML = `<button class="nav-item active" onclick="filterMenu('All', this)">All Items</button>`;
         categories.forEach(cat => {
-            container.innerHTML += `<button class="nav-item" onclick="filterMenu(${cat.id}, this)">${cat.name}</button>`;
+            container.innerHTML += `<button class="nav-item" onclick="filterMenu(${cat.id}, this)">${escapeHtml(cat.name)}</button>`;
         });
     } catch (e) { console.error(e); }
 }
@@ -55,14 +55,14 @@ function filterMenu(categoryId, btnElement) {
 function renderMenu(items) {
     const grid = document.getElementById('menu-grid');
     grid.innerHTML = items.map(item => `
-        <div class="menu-card fade-in" onclick="addToCart(${item.id})">
+        <div class="menu-card fade-in">
             <div class="card-img">
-                <img src="${item.image_url || getFoodImage(item.name)}" alt="${item.name}" loading="lazy" onerror="this.src='https://placehold.co/300x200?text=${item.name.substr(0, 4)}'">
+                <img src="${escapeHtml(item.image_url || getFoodImage(item.name))}" alt="${escapeHtml(item.name)}" loading="lazy">
             </div>
             <div class="card-body">
-                <h4 class="card-title">${item.name}</h4>
-                <p class="card-desc">${item.description}</p>
-                <div class="card-price">₹${item.price.toFixed(2)}</div>
+                <h4 class="card-title">${escapeHtml(item.name)}</h4>
+                <p class="card-desc">${escapeHtml(item.description)}</p>
+                <div class="staff-dish-actions"><div class="card-price">₹${item.price.toFixed(2)}</div><button class="staff-add-dish" type="button" aria-label="Add ${escapeHtml(item.name)}" onclick="addToCart(${item.id})">Add +</button></div>
             </div>
         </div>
     `).join('');
@@ -110,7 +110,7 @@ function renderCart() {
         return `
             <div class="cart-item">
                 <div style="flex:1">
-                    <div style="font-weight:600">${item.name}</div>
+                    <div style="font-weight:600">${escapeHtml(item.name)}</div>
                     <div style="font-size:0.8rem; color: var(--text-muted)">₹${item.price}</div>
                 </div>
                 <div style="display:flex; align-items:center; gap: 0.5rem;">
@@ -216,7 +216,7 @@ async function loadActiveOrders(isInitial = false) {
                     // AUTO-LOAD: If cart is empty and not currently editing, load it!
                     if (cart.length === 0 && !editingOrderId) {
                         console.log("Auto-loading guest order:", latestPending.id);
-                        reviewGuestOrder(latestPending);
+                        reviewGuestOrder(latestPending.id);
                     }
                 }
                 lastPendingCount = latestPending.id;
@@ -276,7 +276,7 @@ async function loadActiveOrders(isInitial = false) {
                         <option value="Served" ${o.status === 'Served' ? 'selected' : ''}>${orderStatusLabel({ ...o, status: 'Served' })}</option>
                         <option value="Paid" ${o.status === 'Paid' ? 'selected' : ''}>Paid</option>
                     </select>
-                    <button class="btn" style="width: auto; padding: 0.2rem 0.5rem; font-size: 0.7rem; background: #334155; border: 1px solid rgba(255,255,255,0.1);" onclick="printActiveBill(${o.id})">🖨️</button>
+                    <button class="btn" style="width: auto; padding: 0.2rem 0.5rem; font-size: 0.7rem; background: #334155; border: 1px solid rgba(255,255,255,0.1);" onclick="printActiveBill(${o.id})">Print</button>
                 </div>
 
                 <div style="margin-top:0.4rem; font-size: 0.8rem; color: var(--text-muted); line-height: 1.2;">
@@ -326,6 +326,8 @@ async function reviewGuestOrder(id) {
         const fullItem = allMenuItems.find(i => i.id === item.menu_item_id);
         return {
             ...fullItem,
+            id: item.menu_item_id,
+            name: item.name,
             qty: item.quantity,
             price: item.price // Use price from order record
         };
@@ -417,3 +419,4 @@ if (!document.getElementById('notification-styles')) {
     `;
     document.head.appendChild(styleLine);
 }
+

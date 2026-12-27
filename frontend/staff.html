@@ -5,25 +5,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Dashboard - Thamizhisai Food Court</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/staff-premium.css">
 </head>
 
-<body>
+<body class="premium-staff staff-premium">
     <div class="app-container">
         <!-- Sidebar -->
         <aside class="sidebar">
-            <div class="logo">
-                <span>🍽️ Thamizhisai Food Court</span>
-            </div>
-            <div id="category-list">
+            <div class="logo"><a class="staff-brand" href="/"><img src="/img/thamizhisai-phoenix-transparent.webp" alt="" width="62" height="48"><span>Thamizhisai<small>FOOD COURT · WAITER DESK</small></span></a></div>
+            <p class="side-caption">MENU CATEGORIES</p><div id="category-list">
                 <!-- Categories injected here -->
             </div>
             <div style="margin-top: auto;">
-                <button class="btn btn-primary" onclick="showOrdersModal()">View Active Orders</button>
+                <button class="btn btn-primary" onclick="showOrdersModal()">Active orders</button>
                 <button class="nav-item" onclick="showKitchenModal()"
-                    style="margin-top: 1rem; background: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.3);">👨‍🍳
-                    View Kitchen</button>
-                <button class="nav-item" onclick="logout()" style="margin-top: 1rem;">Logout</button>
+                    style="margin-top: 1rem; background: rgba(234, 179, 8, 0.2); color: #facc15; border: 1px solid rgba(234, 179, 8, 0.3);">Kitchen monitor</button>
+                <button class="nav-item" onclick="logout()" style="margin-top: 1rem;">Sign out</button>
             </div>
         </aside>
 
@@ -31,9 +29,9 @@
         <main class="main-content">
             <div class="header"
                 style="margin-bottom: 2rem; display: flex; justify-content: space-between; align-items: center;">
-                <h2 id="page-title">Menu</h2>
+                <div><p class="desk-kicker">WAITER DESK</p><h2 id="page-title">Menu</h2><p class="desk-note">Choose dishes, review requests and send orders to the kitchen.</p></div>
                 <div class="search-bar">
-                    <!-- Optional Search -->
+                    <a href="#waiter-cart" class="mobile-jump">New order &amp; cart →</a>
                 </div>
             </div>
             <div id="menu-grid" class="menu-grid">
@@ -42,9 +40,9 @@
         </main>
 
         <!-- Sidebar with Cart and Active Orders -->
-        <aside class="cart-sidebar" style="display: flex; flex-direction: column; height: 100vh;">
+        <aside id="waiter-cart" class="cart-sidebar" style="display: flex; flex-direction: column; height: 100vh;">
             <div style="padding: 1rem; border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <h3 id="sidebar-cart-header">New Order</h3>
+                <p class="desk-kicker">SERVICE &amp; BILLING</p><h3 id="sidebar-cart-header">New Order</h3>
                 <div class="table-selector">
                     <label>Customer Name</label>
                     <input type="text" id="customer-name" class="form-input" placeholder="Guest Name">
@@ -121,7 +119,7 @@
             style="width: 95%; max-width: 1400px; height: 95vh; display: flex; flex-direction: column; padding: 0; overflow: hidden; background: #0f172a;">
             <div
                 style="padding: 1rem; display: flex; justify-content: space-between; align-items: center; background: rgba(0,0,0,0.4); border-bottom: 1px solid rgba(255,255,255,0.1);">
-                <h2 style="margin: 0; color: white;">🔥 Kitchen Monitor</h2>
+                <h2 style="margin: 0; color: white;">Kitchen Monitor</h2>
                 <button onclick="closeKitchenModal()" class="btn"
                     style="width: auto; background: #334155; color: white;">Close [X]</button>
             </div>

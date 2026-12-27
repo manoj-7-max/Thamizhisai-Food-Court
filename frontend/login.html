@@ -6,50 +6,31 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Staff Sign In | Thamizhisai Food Court</title>
     <meta name="robots" content="noindex">
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/staff-premium.css">
 </head>
 
-<body>
-    <div id="preloader">
-        <div class="loader-spinner"></div>
-        <p>Thamizhisai Food Court</p>
-    </div>
-
-    <div class="auth-container" id="authContainer">
+<body class="premium-login staff-premium">
+    <div class="auth-container loaded" id="authContainer"><aside class="login-art"><div><a class="staff-brand" href="/"><img src="/img/thamizhisai-phoenix-transparent.webp" alt="" width="62" height="48"><span>Thamizhisai<small>FOOD COURT · TEAM ACCESS</small></span></a><p class="login-tag">GOOD FOOD.<br>GREAT SERVICE.</p><p>One workspace for your restaurant team.</p></div></aside>
         <div class="login-card fade-in">
-            <h1>Thamizhisai Food Court</h1>
+            <p class="desk-kicker">TEAM ACCESS</p><h1>Welcome back.</h1>
             <p>Waiter, kitchen and admin sign-in</p>
             <a href="/">Back to food court</a>
             <form id="loginForm">
                 <div class="form-group">
-                    <label>Username</label>
+                    <label for="username">Username</label>
                     <input type="text" id="username" class="form-input" autocomplete="username" required>
                 </div>
                 <div class="form-group">
-                    <label>Password</label>
+                    <label for="password">Password</label>
                     <input type="password" id="password" class="form-input" autocomplete="current-password" required>
                 </div>
-                <button type="submit" class="btn" style="background: rgba(255,255,255,0.1); color: white;">Sign
-                    In</button>
+                <button type="submit" class="btn btn-primary">Sign in →</button>
             </form>
-            <p id="errorMsg" style="color: var(--danger); margin-top: 1rem; font-size: 0.9rem;"></p>
+            <p id="errorMsg" role="alert" style="color: var(--danger); margin-top: 1rem; font-size: 0.9rem;"></p>
         </div>
     </div>
 
-    <script>
-        // Preloader handling
-        window.addEventListener('load', () => {
-            const preloader = document.getElementById('preloader');
-            const authContainer = document.getElementById('authContainer');
-
-            // Allow a small delay for visual impact
-            setTimeout(() => {
-                preloader.style.opacity = '0';
-                preloader.style.visibility = 'hidden';
-                authContainer.classList.add('loaded');
-            }, 1000);
-        });
-    </script>
     <script src="js/api.js"></script>
     <script>
         const loginForm = document.getElementById('loginForm');

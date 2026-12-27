@@ -1,4 +1,3 @@
-`
 <!DOCTYPE html>
 <html lang="en">
 
@@ -6,15 +5,14 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Admin Dashboard - Thamizhisai Food Court</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/staff-premium.css">
 </head>
 
-<body>
+<body class="premium-admin staff-premium">
     <div class="app-container" style="grid-template-columns: 250px 1fr;">
         <aside class="sidebar">
-            <div class="logo">
-                <span>🛡️ Admin Panel</span>
-            </div>
+            <div class="logo"><a class="staff-brand" href="/"><img src="/img/thamizhisai-phoenix-transparent.webp" alt="" width="62" height="48"><span>Thamizhisai<small>FOOD COURT · ADMIN CONSOLE</small></span></a></div>
             <button class="nav-item active" onclick="showTab('menu')">Menu Management</button>
             <button class="nav-item" onclick="showTab('orders')">Order History</button>
             <button class="nav-item" onclick="showTab('payments')">Payment History</button>
@@ -23,11 +21,11 @@
                 style="text-decoration: none; display: block; text-align: left; background: none; border: none; font-family: inherit; font-size: inherit; cursor: pointer; color: inherit; padding: 0.75rem 1rem;">Order
                 Statistics</a>
             <div style="margin-top: auto;">
-                <button class="nav-item" onclick="logout()">Logout</button>
+                <button class="nav-item" onclick="logout()">Sign out</button>
             </div>
         </aside>
 
-        <main class="main-content">
+        <main class="main-content"><div class="workspace-intro"><p class="desk-kicker">RESTAURANT MANAGEMENT</p><h1>Thamizhisai operations</h1><p class="desk-note">Manage your menu, orders and recorded payments.</p></div>
             <!-- Menu Management Section -->
             <div id="tab-menu" class="fade-in">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
@@ -36,7 +34,7 @@
                         Item</button>
                 </div>
 
-                <table class="admin-table">
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="admin-table">
                     <thead>
                         <tr>
                             <th>Image</th>
@@ -49,13 +47,13 @@
                     <tbody id="menu-table-body">
                         <!-- Items -->
                     </tbody>
-                </table>
+                </table></div>
             </div>
 
             <!-- Order History Section -->
             <div id="tab-orders" class="fade-in" style="display: none;">
                 <h2 style="margin-bottom: 2rem;">Order History</h2>
-                <table class="admin-table">
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="admin-table">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -68,7 +66,7 @@
                     <tbody id="orders-table-body">
                         <!-- Orders -->
                     </tbody>
-                </table>
+                </table></div>
             </div>
 
             <!-- Payment History Section -->
@@ -81,7 +79,7 @@
                             <path
                                 d="M8 1a2 2 0 0 1 2 2v4H6V3a2 2 0 0 1 2-2zm3 6V3a3 3 0 0 0-6 0v4a2 2 0 0 0-2 2v5a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2z" />
                         </svg>
-                        Secure Permanent Storage
+                        Recorded payments
                     </span>
                 </div>
 
@@ -90,7 +88,7 @@
                     style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.5rem; margin-bottom: 2rem;">
                     <div class="card stat-card-interactive" onclick="showPeriodDetails('today')"
                         style="padding: 1.5rem; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-left: 4px solid #4CAF50; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;">
-                        <div style="font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Today's Profit</div>
+                        <div style="font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Today's Sales</div>
                         <div id="stats-today"
                             style="font-size: 1.5rem; font-weight: bold; color: #333; margin-bottom: 0.5rem;">₹0.00
                         </div>
@@ -101,7 +99,7 @@
                     </div>
                     <div class="card stat-card-interactive" onclick="showPeriodDetails('weekly')"
                         style="padding: 1.5rem; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-left: 4px solid #2196F3; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;">
-                        <div style="font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Weekly Profit</div>
+                        <div style="font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Weekly Sales</div>
                         <div id="stats-weekly"
                             style="font-size: 1.5rem; font-weight: bold; color: #333; margin-bottom: 0.5rem;">₹0.00
                         </div>
@@ -112,7 +110,7 @@
                     </div>
                     <div class="card stat-card-interactive" onclick="showPeriodDetails('monthly')"
                         style="padding: 1.5rem; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-left: 4px solid #FF9800; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;">
-                        <div style="font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Monthly Profit</div>
+                        <div style="font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Monthly Sales</div>
                         <div id="stats-monthly"
                             style="font-size: 1.5rem; font-weight: bold; color: #333; margin-bottom: 0.5rem;">₹0.00
                         </div>
@@ -123,7 +121,7 @@
                     </div>
                     <div class="card stat-card-interactive" onclick="showPeriodDetails('yearly')"
                         style="padding: 1.5rem; background: #fff; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); border-left: 4px solid #9C27B0; cursor: pointer; transition: transform 0.2s, box-shadow 0.2s;">
-                        <div style="font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Yearly Profit</div>
+                        <div style="font-size: 0.875rem; color: #666; margin-bottom: 0.5rem;">Yearly Sales</div>
                         <div id="stats-yearly"
                             style="font-size: 1.5rem; font-weight: bold; color: #333; margin-bottom: 0.5rem;">₹0.00
                         </div>
@@ -140,7 +138,7 @@
                         onclick="loadPaymentStats(); loadPaymentHistory();">🔄 Refresh</button>
                 </div>
 
-                <table class="admin-table">
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="admin-table">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -156,7 +154,7 @@
                     <tbody id="payments-table-body">
                         <!-- Payments -->
                     </tbody>
-                </table>
+                </table></div>
             </div>
 
             <!-- Online Payment History Section -->
@@ -198,7 +196,7 @@
                         onclick="loadOnlinePaymentStats(); loadOnlinePaymentHistory();">🔄 Refresh</button>
                 </div>
 
-                <table class="admin-table">
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="admin-table">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -212,7 +210,7 @@
                     <tbody id="online-payments-table-body">
                         <!-- Online Payments -->
                     </tbody>
-                </table>
+                </table></div>
             </div>
 
         </main>
@@ -264,7 +262,7 @@
                     style="background: none; border: none; font-size: 1.5rem; cursor: pointer;">&times;</button>
             </div>
             <div style="max-height: 500px; overflow-y: auto;">
-                <table class="admin-table detail-table">
+                <div class="table-scroll" tabindex="0" role="region" aria-label="Scrollable table"><table class="admin-table detail-table">
                     <thead>
                         <tr>
                             <th>ID</th>
@@ -280,7 +278,7 @@
                     <tbody id="stats-detail-tbody">
                         <!-- Filled by JS -->
                     </tbody>
-                </table>
+                </table></div>
             </div>
             <div style="margin-top: 1.5rem; text-align: right;">
                 <button class="btn" onclick="closeStatsModal()">Close</button>

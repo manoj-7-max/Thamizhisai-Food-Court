@@ -2,6 +2,8 @@ document.addEventListener('DOMContentLoaded', () => {
     loadMenuTable();
     loadCategoriesForModal();
     loadOrderHistory();
+    const initialTab = new URLSearchParams(location.search).get("tab");
+    if (["menu","orders","payments","online-payments"].includes(initialTab)) showTab(initialTab);
 });
 
 function showTab(tabName) {
@@ -34,13 +36,13 @@ async function loadMenuTable() {
         tbody.innerHTML = items.map(item => `
             <tr>
                 <td>
-                    ${item.image_url ? `<img src="${item.image_url}" alt="img" style="width:50px;height:50px;object-fit:cover;border-radius:4px;">` : 'No Image'}
+                    ${item.image_url ? `<img src="${escapeHtml(item.image_url)}" alt="img" style="width:50px;height:50px;object-fit:cover;border-radius:4px;">` : 'No Image'}
                 </td>
-                <td>${item.name}</td>
-                <td>${item.category_name || '-'}</td>
+                <td>${escapeHtml(item.name)}</td>
+                <td>${escapeHtml(item.category_name || '-')}</td>
                 <td>₹${item.price.toFixed(2)}</td>
                 <td>
-                    <button style="color:blue; background:none; border:none; cursor:pointer;" onclick='editItem(${JSON.stringify(item)})'>Edit</button>
+                    <button style="color:blue; background:none; border:none; cursor:pointer;" onclick="editItem(JSON.parse(this.dataset.item))" data-item="${escapeHtml(JSON.stringify(item))}">Edit</button>
                     <button style="color:red; background:none; border:none; cursor:pointer;" onclick="deleteItem(${item.id})">Delete</button>
                 </td>
             </tr>
@@ -123,7 +125,7 @@ function editItem(item) {
 
     const preview = document.getElementById('current-image-preview');
     if (item.image_url) {
-        preview.innerHTML = `<img src="${item.image_url}" style="width:100%; border-radius:4px;">`;
+        preview.innerHTML = `<img src="${escapeHtml(item.image_url)}" style="width:100%; border-radius:4px;">`;
     } else {
         preview.innerHTML = '';
     }
@@ -161,7 +163,7 @@ async function loadOrderHistory() {
                 <td><span class="status-badge status-${o.status.toLowerCase()}">${o.status}</span></td>
                 <td>₹${o.total_price ? (o.total_price * 1.05).toFixed(2) : '0.00'} <br> <span style="font-size:0.75rem; color:var(--text-muted)">${escapeHtml(o.payment_method || (o.status === 'Paid' ? 'Cash' : '-'))}</span></td>
                 <td>
-                    <button style="background:none; border:none; cursor:pointer;" onclick="printBill(JSON.parse(this.dataset.order))" data-order="${escapeHtml(JSON.stringify(o))}">🖨️</button>
+                    <button style="background:none; border:none; cursor:pointer;" class="receipt-action" onclick="printBill(JSON.parse(this.dataset.order))" data-order="${escapeHtml(JSON.stringify(o))}">Print bill</button>
                     ${new Date(o.created_at).toLocaleDateString()}
                 </td>
             </tr>
@@ -218,10 +220,11 @@ async function loadPaymentHistory() {
                     <td>${escapeHtml(p.customer_name || 'Guest')}</td>
                     <td style="font-size: 0.75rem; color: #64748b; max-width: 200px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;" title="${escapeHtml(p.items)}">${escapeHtml(p.items || '-')}</td>
                     <td>₹${(p.total_price * 1.05).toFixed(2)}</td>
-                    <td><span class="status-badge" style="padding:0.25rem 0.5rem; border-radius:4px; font-size:0.75rem; font-weight: 600; ${badgeStyle}">${method}</span></td>
+                    <td><span class="status-badge" style="padding:0.25rem 0.5rem; border-radius:4px; font-size:0.75rem; font-weight: 600; ${badgeStyle}">${escapeHtml(method)}</span></td>
                     <td>${new Date(p.created_at).toLocaleString()}</td>
                     <td>
-                        <button class="btn btn-sm" style="padding: 2px 8px; font-size: 0.7rem; background: #f1f5f9; border: 1px solid #cbd5e1; margin-right: 5px;" onclick='alert("Items: " + ${JSON.stringify(p.items || "No items")})'>Details</button>
+                        <button class="btn btn-sm" style="padding: 2px 8px; font-size: 0.7rem; background: #f1f5f9; border: 1px solid #cbd5e1; margin-right: 5px;" onclick="alert('Items: ' + this.dataset.items)" data-items="${escapeHtml(p.items || 'No items')}">Details</button>
+                        <button class="receipt-action" type="button" onclick="printPaymentBill(JSON.parse(this.dataset.payment))" data-payment="${escapeHtml(JSON.stringify(p))}">Reprint</button>
                         <button style="color:red; background:none; border:none; cursor:pointer;" onclick="deletePaymentAction(${p.id})">Delete</button>
                     </td>
                 </tr>
@@ -251,7 +254,8 @@ async function loadOnlinePaymentHistory() {
                 <td>₹${(p.total_price * 1.05).toFixed(2)}</td>
                 <td>${new Date(p.created_at).toLocaleString()}</td>
                 <td>
-                    <button style="color:red; background:none; border:none; cursor:pointer;" onclick="deletePaymentAction(${p.id})">Delete</button>
+                    <button class="receipt-action" type="button" onclick="printPaymentBill(JSON.parse(this.dataset.payment))" data-payment="${escapeHtml(JSON.stringify(p))}">Reprint</button>
+                        <button style="color:red; background:none; border:none; cursor:pointer;" onclick="deletePaymentAction(${p.id})">Delete</button>
                 </td>
             </tr>
         `).join('');
@@ -302,9 +306,10 @@ async function showPeriodDetails(period) {
                     <td>${escapeHtml(p.customer_name || 'Guest')}</td>
                     <td style="font-size: 0.75rem; color: #64748b; white-space: normal; word-break: break-all; min-width: 150px;">${escapeHtml(p.items || '-')}</td>
                     <td>₹${(p.total_price * 1.05).toFixed(2)}</td>
-                    <td>${p.payment_method || 'Cash'}</td>
+                    <td>${escapeHtml(p.payment_method || 'Cash')}</td>
                     <td>${new Date(p.created_at).toLocaleString()}</td>
                     <td>
+                        <button class="receipt-action" type="button" onclick="printPaymentBill(JSON.parse(this.dataset.payment))" data-payment="${escapeHtml(JSON.stringify(p))}">Reprint</button>
                         <button style="color:red; background:none; border:none; cursor:pointer;" onclick="deletePaymentAction(${p.id}, '${period}')">Delete</button>
                     </td>
                 </tr>
@@ -338,3 +343,4 @@ async function deletePaymentAction(id, period) {
         }
     }
 }
+

@@ -5,7 +5,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kitchen Dashboard - Thamizhisai Food Court</title>
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/staff-premium.css">
     <style>
         .kitchen-grid {
             display: grid;
@@ -121,12 +122,12 @@
     </style>
 </head>
 
-<body>
+<body class="premium-kitchen staff-premium">
     <div class="app-container" style="display: block;">
-        <header
+        <header class="kitchen-header"
             style="padding: 1.5rem; background: rgba(0,0,0,0.2); border-bottom: 1px solid rgba(255,255,255,0.1); display: flex; justify-content: space-between; align-items: center;">
             <div style="display: flex; align-items: center; gap: 1rem;">
-                <h1 style="margin: 0; font-size: 1.8rem;">🔥 Kitchen Display</h1>
+                <a class="staff-brand" href="/"><img src="/img/thamizhisai-phoenix-transparent.webp" alt="" width="62" height="48"><span>Thamizhisai<small>FOOD COURT · KITCHEN DISPLAY</small></span></a>
                 <form action="/api/logout" method="post" onsubmit="event.preventDefault(); fetch(this.action, {method:'POST'}).then(() => window.top.location.assign('/login.html?next=%2Fkitchen.html'))">
                     <button type="submit" class="btn">Sign out</button>
                 </form>
@@ -141,6 +142,7 @@
             </div>
         </header>
 
+        <section class="kitchen-intro"><p class="desk-kicker">PREPARATION QUEUE</p><h1>Kitchen display</h1><p class="desk-note">Mark each order ready when preparation is complete.</p></section>
         <div id="kitchen-grid" class="kitchen-grid">
             <!-- Orders injected here -->
             <div class="no-orders">
