@@ -1,253 +1,49 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Menu &amp; Online Ordering | Thamizhisai Food Court</title>
-    <meta name="description" content="Order from Thamizhisai Food Court for dine-in, takeaway or home delivery.">
-    <!-- canonical URL -->
-    <link rel="stylesheet" href="css/style.css">
-    <style>
-        /* Mobile-first overrides for customers */
-        .app-container {
-            display: block;
-            /* Stack everything */
-            height: auto;
-            overflow: visible;
-        }
-
-        .main-content {
-            padding: 1rem;
-            padding-bottom: 80px;
-            /* Space for sticky cart */
-        }
-
-        .menu-grid {
-            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
-            /* Smaller cards for mobile */
-            gap: 1rem;
-        }
-
-        .menu-card {
-            display: flex;
-            flex-direction: column;
-            padding-bottom: 0.5rem;
-        }
-
-        .card-img {
-            height: 140px;
-        }
-
-        .card-body {
-            padding: 0.75rem;
-        }
-
-        .sticky-cart-btn {
-            position: fixed;
-            bottom: 1.5rem;
-            right: 1.5rem;
-            left: 1.5rem;
-            background: var(--primary);
-            color: white;
-            padding: 1rem;
-            border-radius: 1rem;
-            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.5);
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            font-weight: 600;
-            cursor: pointer;
-            z-index: 100;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            backdrop-filter: blur(5px);
-        }
-
-        .sticky-cart-btn:active {
-            transform: scale(0.98);
-        }
-
-        /* Table Selection Overlay */
-        #table-entry-overlay {
-            position: fixed;
-            inset: 0;
-            background: var(--bg-dark);
-            z-index: 200;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            padding: 1rem;
-            overflow-y: auto;
-            justify-content: safe center;
-            text-align: center;
-        }
-
-        .category-scroll {
-            display: flex;
-            gap: 0.5rem;
-            overflow-x: auto;
-            padding-bottom: 1rem;
-            margin-bottom: 1rem;
-            scrollbar-width: none;
-        }
-
-        .category-scroll::-webkit-scrollbar {
-            display: none;
-        }
-
-        .category-pill {
-            padding: 0.5rem 1rem;
-            background: var(--bg-card);
-            border-radius: 2rem;
-            white-space: nowrap;
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-muted);
-            cursor: pointer;
-        }
-
-        .category-pill.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
-        }
-
-        .pay-method-btn {
-            background: rgba(255, 255, 255, 0.05);
-            border: 1px solid rgba(255, 255, 255, 0.1);
-            color: var(--text-main);
-            padding: 0.75rem;
-            border-radius: 0.5rem;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.4rem;
-            font-size: 0.8rem;
-            transition: all 0.2s;
-        }
-
-        .pay-method-btn.active {
-            background: rgba(99, 102, 241, 0.1);
-            border-color: var(--primary);
-            color: var(--primary);
-            transform: translateY(-2px);
-        }
-    </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Menu &amp; Online Ordering | Thamizhisai Food Court</title>
+<meta name="description" content="Explore the Thamizhisai Food Court menu for dine-in, takeaway or home delivery.">
+<!-- canonical URL -->
+<link rel="stylesheet" href="/css/home.css">
+<link rel="stylesheet" href="/css/customer-premium.css">
 </head>
-
-<body>
-
-    <!-- Table Entry Screen -->
-    <div id="table-entry-overlay" class="auth-container loaded" style="background: transparent;">
-        <div class="login-card fade-in" style="margin: 1.5rem;">
-            <div style="font-size: 3.5rem; margin-bottom: 0.5rem; background: none; -webkit-text-fill-color: initial;">
-                🥘</div>
-            <h1 style="margin-bottom: 1rem;">Welcome to <br>Thamizhisai Food Court</h1>
-            <p style="color: var(--text-muted); margin-bottom: 2rem;">Authentic Tamil Nadu Cuisine</p>
-
-            <form id="order-details" class="form-group">
-                <label for="fulfillment">Order type</label>
-                <select id="fulfillment" class="form-input">
-                    <option value="dine-in">Dine in</option>
-                    <option value="takeaway">Takeaway</option>
-                    <option value="delivery">Home delivery</option>
-                </select>
-                <label for="guest-name">Your name</label>
-                <input type="text" id="guest-name" class="form-input" autocomplete="name" maxlength="100">
-                <div id="table-fields">
-                    <label for="guest-table-num">Table number</label>
-                    <input type="number" id="guest-table-num" class="form-input" min="1" required>
-                </div>
-                <div id="phone-fields" hidden>
-                    <label for="guest-phone">Contact phone</label>
-                    <input type="tel" id="guest-phone" class="form-input" autocomplete="tel" pattern="[+]?[0-9]{10,15}">
-                </div>
-                <div id="delivery-fields" hidden>
-                    <label for="guest-address">Delivery address and PIN code</label>
-                    <textarea id="guest-address" class="form-input" autocomplete="street-address" minlength="10" maxlength="500" rows="3"></textarea>
-                    <p>Staff will confirm availability for your address.</p>
-                </div>
-                <button type="submit" class="btn btn-primary">Start ordering</button>
-            </form>
-            <a href="/">Back to food court</a>
-            <button type="button" class="btn" onclick="viewMyOrders()">My orders</button>
-        </div>
-    </div>
-
-    <!-- Main Ordering Interface -->
-    <div id="main-interface" style="display: none;">
-        <header
-            style="padding: 1rem; background: var(--bg-card); position: sticky; top: 0; z-index: 10; border-bottom: 1px solid rgba(255,255,255,0.05); display: flex; justify-content: space-between; align-items: center;">
-            <div style="font-weight: 700;"><a href="/">Thamizhisai Food Court</a> · <span id="order-context"></span></div>
-            <button onclick="viewMyOrders()"
-                style="background: transparent; border: 1px solid rgba(255,255,255,0.2); padding: 0.4rem 0.8rem; border-radius: 0.5rem; color: var(--text-main); font-size: 0.8rem;">My
-                Orders</button>
-        </header>
-
-        <div class="main-content">
-            <div id="category-scroll" class="category-scroll">
-                <!-- Categories -->
-            </div>
-
-            <div id="menu-grid" class="menu-grid">
-                <!-- Items -->
-            </div>
-        </div>
-
-        <!-- Float Cart Button -->
-        <div id="sticky-cart" class="sticky-cart-btn fade-in" style="display: none;" onclick="openCartModal()">
-            <div style="display: flex; gap: 0.5rem; align-items: center;">
-                <span
-                    style="background: white; color: var(--primary); padding: 0.2rem 0.5rem; border-radius: 0.5rem; font-size: 0.8rem;"
-                    id="cart-count">0</span>
-                <span>View Cart</span>
-            </div>
-            <span id="cart-float-total">₹0.00</span>
-        </div>
-    </div>
-
-    <!-- Payment Modal -->
-    <!-- Cart Modal -->
-    <div id="cart-modal" class="modal-overlay">
-        <div class="modal" style="display: flex; flex-direction: column; max-height: 80vh;">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
-                <h2>Your Order</h2>
-                <button onclick="closeCartModal()" class="btn" style="width: auto; padding: 0.5rem;">✕</button>
-            </div>
-
-            <div id="cart-items-list" class="cart-items" style="flex: 1; overflow-y: auto;">
-                <!-- Cart Items -->
-            </div>
-
-            <div class="cart-summary"
-                style="margin-top: auto; padding-top: 1rem; border-top: 1px solid rgba(255,255,255,0.1);">
-                <div
-                    style="display: flex; justify-content: space-between; margin-bottom: 1rem; font-weight: 700; font-size: 1.2rem;">
-                    <span>Total</span>
-                    <span id="cart-modal-total">₹0.00</span>
-                </div>
-                <button class="btn btn-primary" onclick="placeCustomerOrder(this)">Confirm Order</button>
-            </div>
-        </div>
-    </div>
-
-    <!-- Order Status Modal -->
-    <div id="status-modal" class="modal-overlay" style="z-index: 250;">
-        <div class="modal">
-            <div style="display: flex; justify-content: space-between; margin-bottom: 1rem;">
-                <h2>My orders</h2>
-                <button onclick="closeStatusModal()" class="btn" style="width: auto; padding: 0.5rem;">✕</button>
-            </div>
-            <div id="my-orders-list" style="max-height: 400px; overflow-y: auto;">
-                <!-- Orders -->
-            </div>
-        </div>
-    </div>
-
-    <script src="js/api.js"></script>
-    <script src="js/images.js"></script>
-    <script src="js/customer.js"></script>
-</body>
-
-</html>
+<body class="customer-page">
+<a class="skip-link" href="#menu">Skip to menu</a>
+<header class="site-header customer-header"><div class="shell header-inner">
+<a href="/" class="wordmark" aria-label="Thamizhisai home"><img src="/img/thamizhisai-phoenix-transparent.webp" alt="" width="66" height="52"><span>Thamizhisai<small class="wordmark-type">FOOD COURT</small></span></a>
+<div class="header-tools"><button class="header-plain" id="orders-button" type="button">My orders</button><button class="header-order" id="header-cart" type="button">Cart <span class="cart-badge" id="header-count">0</span></button></div>
+</div></header>
+<main>
+<section class="menu-banner"><div class="shell menu-banner-inner">
+<div><p class="eyebrow"><span aria-hidden="true">✦</span><span lang="ta">தமிழ் இசை ஃபுட் கோர்ட்</span></p><h1>Find your <em>favourites.</em></h1><p>Explore the menu first. Add your dishes, then choose how you'd like to order.</p></div>
+<img src="/img/tamil-meals-hero.webp" alt="" width="1122" height="1402">
+</div></section>
+<section class="shell customer-menu" id="menu" aria-labelledby="menu-heading">
+<div class="mode-strip"><div><strong>How are you ordering?</strong><span>Change your order type at any time before confirming.</span></div><fieldset class="mode-options"><legend class="sr-only">Order type</legend><button type="button" data-mode="dine-in" aria-pressed="true">Dine in</button><button type="button" data-mode="takeaway" aria-pressed="false">Takeaway</button><button type="button" data-mode="delivery" aria-pressed="false">Home delivery</button></fieldset></div>
+<div class="menu-toolbar"><div><p class="kicker">THE MENU</p><h2 id="menu-heading">Choose your dishes.</h2><p id="menu-count" aria-live="polite">Loading menu…</p></div><label class="search-label"><span class="sr-only">Search dishes</span><input id="menu-search" type="search" placeholder="Search dishes…" autocomplete="off"></label></div>
+<div id="category-scroll" class="category-scroll" aria-label="Menu categories"></div>
+<div id="menu-grid" class="customer-grid" aria-busy="true"><p>Loading today's dishes…</p></div>
+<p id="cart-feedback" class="sr-only" aria-live="polite"></p>
+</section>
+</main>
+<footer class="site-footer"><div class="shell footer-inner"><a href="/" class="wordmark"><img src="/img/thamizhisai-phoenix-transparent.webp" alt="" width="64" height="46"><span>Thamizhisai<small class="wordmark-type">FOOD COURT</small></span></a><a href="/">Back to food court →</a></div></footer>
+<button id="sticky-cart" class="sticky-cart-btn" type="button" hidden><span><b id="cart-count">0</b> items · View cart</span><b id="cart-float-total">₹0.00</b></button>
+<dialog id="cart-modal" class="order-dialog" aria-labelledby="cart-title"><div class="dialog-header"><div><p class="kicker">YOUR SELECTION</p><h2 id="cart-title">Your cart</h2></div><button type="button" class="close-btn" data-close="cart-modal" aria-label="Close cart">×</button></div>
+<div class="dialog-scroll" id="cart-items-list"></div>
+<div class="dialog-bottom"><div class="total-row"><span>Menu subtotal</span><strong id="cart-modal-total">₹0.00</strong></div><p class="muted">Staff will confirm your final bill and order.</p><button type="button" class="button primary-btn" id="continue-checkout">Continue to order →</button></div></dialog>
+<dialog id="details-modal" class="order-dialog" aria-labelledby="details-title"><div class="dialog-header"><div><p class="kicker">ONE LAST STEP</p><h2 id="details-title">Order details</h2></div><button type="button" class="close-btn" data-close="details-modal" aria-label="Close order details">×</button></div>
+<form id="order-details" class="dialog-form">
+<label for="fulfillment">Order type</label><select id="fulfillment"><option value="dine-in">Dine in</option><option value="takeaway">Takeaway</option><option value="delivery">Home delivery</option></select>
+<label for="guest-name">Your name <span id="name-hint">(optional for dine in)</span></label><input type="text" id="guest-name" autocomplete="name" maxlength="100">
+<div id="table-fields"><label for="guest-table-num">Table number</label><input type="number" id="guest-table-num" inputmode="numeric" min="1" max="4294967295" step="1" placeholder="e.g. 12"></div>
+<div id="phone-fields" hidden><label for="guest-phone">Contact phone</label><input type="tel" id="guest-phone" autocomplete="tel" pattern="[+]?[0-9]{10,15}" maxlength="16" placeholder="Mobile number"></div>
+<div id="delivery-fields" hidden><label for="guest-address">Delivery address and PIN code</label><textarea id="guest-address" autocomplete="street-address" minlength="10" maxlength="500" rows="3"></textarea><p class="muted">Staff will confirm availability for your address.</p></div>
+<div class="total-row"><span>Menu subtotal</span><strong id="details-total">₹0.00</strong></div>
+<p class="muted">Your order will be sent to the restaurant for confirmation. No online payment is collected here.</p>
+<p id="order-error" class="error-message" role="alert" hidden></p>
+<button type="submit" id="confirm-order" class="button primary-btn">Confirm order</button><button type="button" class="secondary-btn" id="back-to-cart">Back to cart</button>
+</form></dialog>
+<dialog id="status-modal" class="order-dialog" aria-labelledby="status-title"><div class="dialog-header"><div><p class="kicker">ORDER STATUS</p><h2 id="status-title">My orders</h2></div><button type="button" class="close-btn" data-close="status-modal" aria-label="Close my orders">×</button></div><div class="dialog-scroll" id="my-orders-list"></div><div class="dialog-bottom"><button id="refresh-orders" type="button" class="secondary-btn">Refresh orders</button></div></dialog>
+<script src="/js/api.js"></script><script src="/js/images.js"></script><script src="/js/customer.js"></script>
+</body></html>
